@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp1", "top": 340, "left": 230, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 200,
+      "left": 10,
+      "attrs": { "temperature": "27", "humidity": "60" }
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled1",
+      "top": 60,
+      "left": 210,
+      "attrs": { "i2cAddress": "0x3C" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra1",
+      "top": 200,
+      "left": 450,
+      "attrs": { "distance": "20" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 520, "left": 450, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzz1", "top": 520, "left": 10, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 540,
+      "left": 230,
+      "attrs": { "light": "70" }
+    }
+  ],
+  "connections": [
+    [ "dht1:VCC", "esp1:3V3", "red", [] ],
+    [ "dht1:SDA", "esp1:4", "green", [] ],
+    [ "dht1:GND", "esp1:GND.1", "black", [] ],
+    [ "oled1:VCC", "esp1:3V3", "red", [] ],
+    [ "oled1:GND", "esp1:GND.2", "black", [] ],
+    [ "oled1:SDA", "esp1:21", "blue", [] ],
+    [ "oled1:SCL", "esp1:22", "yellow", [] ],
+    [ "ultra1:VCC", "esp1:VIN", "red", [] ],
+    [ "ultra1:GND", "esp1:GND.1", "black", [] ],
+    [ "ultra1:TRIG", "esp1:5", "blue", [] ],
+    [ "ultra1:ECHO", "esp1:18", "green", [] ],
+    [ "servo1:V+", "esp1:VIN", "red", [] ],
+    [ "servo1:GND", "esp1:GND.2", "black", [] ],
+    [ "servo1:PWM", "esp1:19", "orange", [] ],
+    [ "buzz1:1", "esp1:23", "purple", [] ],
+    [ "buzz1:2", "esp1:GND.1", "black", [] ],
+    [ "ldr1:VCC", "esp1:3V3", "red", [] ],
+    [ "ldr1:GND", "esp1:GND.2", "black", [] ],
+    [ "ldr1:AO", "esp1:34", "green", [] ]
+  ],
+  "dependencies": {}
+}
